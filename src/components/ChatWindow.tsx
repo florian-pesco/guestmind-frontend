@@ -58,7 +58,7 @@ export const ChatWindow = () => {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                    placeholder="Ask about spa hours, room types, activities..."
+                    placeholder="Stelle eine beliebige Frage"
                     className="flex-1 px-3 py-2 border rounded-md text-sm outline-none"
                 />
                 <button
