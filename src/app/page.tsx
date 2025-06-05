@@ -11,7 +11,10 @@ export default async function HomePage() {
     const host = (await headers()).get('host') ?? 'demo.guestmind.net';
     let tenantSlug = host.split('.')[0]
     //for dev purposes
-    if (!host.includes('.')) {
+    if (host.includes("guestmind-frontend")){
+        tenantSlug = 'demo'
+    }
+    else if (!host.includes('.')) {
         tenantSlug = 'demo'
     }
 
