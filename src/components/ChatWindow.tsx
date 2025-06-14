@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { sendMessage } from '@/api/chat';
+import { MessageBubble } from './MessageBubble';
+
 
 export const ChatWindow = () => {
     const [input, setInput] = useState('');
@@ -36,20 +38,11 @@ export const ChatWindow = () => {
             </div>
 
             <div className="h-72 overflow-y-auto p-4 bg-white">
+
                 {messages.map((msg, idx) => (
-                    <div
-                        key={idx}
-                        className={`mb-3 flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                    >
-                        <div
-                            className={`max-w-[80%] px-4 py-2 rounded-xl text-sm leading-relaxed whitespace-pre-wrap ${
-                                msg.role === 'user' ? 'bg-green-100 text-gray-800' : 'bg-gray-200 text-gray-800'
-                            }`}
-                        >
-                            {msg.text}
-                        </div>
-                    </div>
+                    <MessageBubble key={idx} role={msg.role as 'user' | 'assistant'} text={msg.text} />
                 ))}
+
             </div>
 
             <div className="flex border-t p-3 bg-gray-100">
