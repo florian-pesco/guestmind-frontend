@@ -18,10 +18,6 @@ export default async function HomePage() {
         tenantSlug = 'demo'
     }
 
-
-
-    console.log(host + "; "+tenantSlug)
-
     const { data: config, error } = await supabase
         .from('tenants')
         .select('*')
@@ -29,19 +25,12 @@ export default async function HomePage() {
         .single();
 
     if (error || !config) {
-        return <div>Tenant not found</div>;
+        return <div>Sorry! We could not find that hotel.</div>;
     }
 
     return (
-        <main className="min-h-screen bg-gray-50 font-serif">
-            <div
-                className="text-center py-6 text-2xl font-bold"
-                style={{ color: config.primary_color }}
-            >
-                {config.name} Infochat
-            </div>
+        <main className="min-h-screen bg-gray-50">
             <ChatWindow />
-            {/* pass config to your chat UI */}
         </main>
     );
 }

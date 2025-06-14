@@ -1,4 +1,5 @@
 import React from 'react';
+import ReactMarkdown from "react-markdown";
 
 type MessageProps = {
     role: 'user' | 'assistant';
@@ -6,17 +7,22 @@ type MessageProps = {
 };
 
 export const MessageBubble: React.FC<MessageProps> = ({ role, text }) => {
-    const isUser = role === 'user';
-
     return (
-        <div className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-2`}>
-            <div
-                className={`max-w-xs sm:max-w-md px-4 py-2 rounded-2xl text-sm whitespace-pre-wrap
-          ${isUser ? 'bg-green-100 text-right text-gray-800' : 'bg-gray-200 text-left text-gray-900'}
-        `}
-            >
-                {text}
+        <div
+            className={`px-4 py-2 rounded-xl max-w-[75%] whitespace-pre-wrap text-sm ${
+                role === "user" ? "bg-green-100 text-right" : "bg-gray-100"
+            }`}
+        >
+            <ReactMarkdown>
+                {"**Bold text**, _italic_, and [link](https://example.com)"}
+            </ReactMarkdown>
+            <div>
+                test
             </div>
+
+            <ReactMarkdown>
+                {text}
+            </ReactMarkdown>
         </div>
     );
 };

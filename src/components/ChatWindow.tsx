@@ -32,17 +32,29 @@ export const ChatWindow = () => {
     if (!mounted) return null; // ✅ Avoid hydration issues
 
     return (
-        <div className="max-w-xl mx-auto my-10 border rounded-xl shadow-lg overflow-hidden bg-gray-50 font-serif">
-            <div className="bg-green-900 text-white px-6 py-4 text-xl font-bold">
-                Digital Concierge
+        <div className="flex flex-col h-screen max-w-2xl mx-auto border border-gray-300 shadow-md rounded">
+            <div className="bg-green-900 text-white px-6 py-4">
+                <div className="text-lg">
+                    Infochat
+                </div>
+                <div className="text-xl font-bold">
+                    Alpenresidenz Bruneck
+                </div>
+
             </div>
 
-            <div className="h-72 overflow-y-auto p-4 bg-white">
-
+            <div className="flex-1 overflow-y-auto px-4 py-2 bg-white">
                 {messages.map((msg, idx) => (
-                    <MessageBubble key={idx} role={msg.role as 'user' | 'assistant'} text={msg.text} />
+                    <div key={idx} className={`mb-2 flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+                        <div
+                            className={`px-4 py-2 rounded-xl max-w-[75%] whitespace-pre-wrap text-sm ${
+                                msg.role === "user" ? "bg-green-100 text-right" : "bg-gray-100"
+                            }`}
+                        >
+                            {msg.text}
+                        </div>
+                    </div>
                 ))}
-
             </div>
 
             <div className="flex border-t p-3 bg-gray-100">
