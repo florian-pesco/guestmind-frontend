@@ -45,15 +45,7 @@ export const ChatWindow = () => {
 
             <div className="flex-1 overflow-y-auto px-4 py-2 bg-white">
                 {messages.map((msg, idx) => (
-                    <div key={idx} className={`mb-2 flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                        <div
-                            className={`px-4 py-2 rounded-xl max-w-[75%] whitespace-pre-wrap text-sm ${
-                                msg.role === "user" ? "bg-green-100 text-right" : "bg-gray-100"
-                            }`}
-                        >
-                            {msg.text}
-                        </div>
-                    </div>
+                    <MessageBubble key={idx} role={msg.role} text={msg.text} />
                 ))}
             </div>
 

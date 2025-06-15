@@ -2,7 +2,7 @@ import React from 'react';
 import ReactMarkdown from "react-markdown";
 
 type MessageProps = {
-    role: 'user' | 'assistant';
+    role: string;
     text: string;
 };
 
@@ -13,13 +13,6 @@ export const MessageBubble: React.FC<MessageProps> = ({ role, text }) => {
                 role === "user" ? "bg-green-100 text-right" : "bg-gray-100"
             }`}
         >
-            <ReactMarkdown>
-                {"**Bold text**, _italic_, and [link](https://example.com)"}
-            </ReactMarkdown>
-            <div>
-                test
-            </div>
-
             <ReactMarkdown>
                 {text}
             </ReactMarkdown>
