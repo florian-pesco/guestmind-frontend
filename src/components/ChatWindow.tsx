@@ -5,6 +5,7 @@ import { sendMessage } from '@/api/chat';
 import { MessageBubble } from './MessageBubble';
 import {ChatHeader} from "@/components/ChatHeader";
 import Image from 'next/image';
+import {InfoBubble} from "@/components/InfoBubble";
 
 export const ChatWindow = () => {
     const [input, setInput] = useState('');
@@ -37,9 +38,13 @@ export const ChatWindow = () => {
             <ChatHeader name={"Alpenresidenz Bruneck"} />
 
             <div className="flex flex-col flex-1 overflow-y-auto px-4 py-2 bg-background">
-                {messages.map((msg, idx) => (
-                    <MessageBubble key={idx} role={msg.role} text={msg.text} />
-                ))}
+                {
+                    messages.length == 0 ?
+                        <InfoBubble name={"Alpenresidenz Bruneck"} /> :
+                        messages.map((msg, idx) => (
+                            <MessageBubble key={idx} role={msg.role} text={msg.text} />
+                        ))
+                }
             </div>
 
             <div className="flex p-3 bg-chatGrayDark rounded-t-lg">
