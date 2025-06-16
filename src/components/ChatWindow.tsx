@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import { sendMessage } from '@/api/chat';
 import { MessageBubble } from './MessageBubble';
-
+import {ChatHeader} from "@/components/ChatHeader";
+import Image from 'next/image';
 
 export const ChatWindow = () => {
     const [input, setInput] = useState('');
@@ -32,38 +33,38 @@ export const ChatWindow = () => {
     if (!mounted) return null; // ✅ Avoid hydration issues
 
     return (
-        <div className="flex flex-col h-screen max-w-2xl mx-auto border border-gray-300 shadow-md rounded">
-            <div className="bg-green-900 text-white px-6 py-4">
-                <div className="text-lg">
-                    Infochat
-                </div>
-                <div className="text-xl font-bold">
-                    Alpenresidenz Bruneck
-                </div>
+        <div className="flex flex-col h-screen">
+            <ChatHeader name={"Alpenresidenz Bruneck"} />
 
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-4 py-2 bg-white">
+            <div className="flex flex-col flex-1 overflow-y-auto px-4 py-2 bg-background">
                 {messages.map((msg, idx) => (
                     <MessageBubble key={idx} role={msg.role} text={msg.text} />
                 ))}
             </div>
 
-            <div className="flex border-t p-3 bg-gray-100">
-                <input
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                    placeholder="Stelle eine beliebige Frage"
-                    className="flex-1 px-3 py-2 border rounded-md text-sm outline-none"
-                />
-                <button
-                    onClick={handleSend}
-                    className="ml-2 px-4 py-2 bg-green-900 text-white rounded-md font-semibold"
-                >
-                    Send
-                </button>
+            <div className="flex p-3 bg-chatGrayDark rounded-t-lg">
+                <div className="flex flex-1 px-3 py-2 rounded-xl text-sm bg-chatGrayLight">
+                    <input
+                        type="text"
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+                        placeholder="Stelle eine beliebige Frage"
+                        className="flex-1 self-start justify-self-start h-full wrap-normal"
+                    />
+                    <button
+                        onClick={handleSend}
+                        className="ml-2 p-2 bg-button text-white rounded-3xl font-semibold shadow-xl"
+                    >
+                        <Image
+                            src="/icons/send.svg"
+                            alt="Send"
+                            width={24}
+                            height={24}
+                        />
+                    </button>
+                </div>
+
             </div>
         </div>
     );

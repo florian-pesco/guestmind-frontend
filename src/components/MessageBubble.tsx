@@ -9,9 +9,11 @@ type MessageProps = {
 export const MessageBubble: React.FC<MessageProps> = ({ role, text }) => {
     return (
         <div
-            className={`px-4 py-2 rounded-xl max-w-[75%] whitespace-pre-wrap text-sm ${
-                role === "user" ? "bg-green-100 text-right" : "bg-gray-100"
-            }`}
+            className={`px-4 py-2 my-3 rounded-xl max-w-[85%] whitespace-pre-line shadow-md
+                ${
+                    role === "user" ? "bg-chatAshGray text-right w-fit self-end" : "bg-chatGrayLight"
+                }`
+            }
         >
             <ReactMarkdown>
                 {text}

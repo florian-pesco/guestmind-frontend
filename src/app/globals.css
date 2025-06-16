@@ -5,6 +5,15 @@
   --foreground: #171717;
 }
 
+@theme {
+  --color-chatGrayDark: #3F403F;
+  --color-chatOlive: #697D73;
+  --color-chatAshGray: #9FB8AD;
+  --color-chatGrayLight: #CED0CE;
+  --color-background: #E6E8E6;
+  --color-button: #E6E8E6;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
