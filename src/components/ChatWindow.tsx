@@ -1,13 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { sendMessage } from '@/api/chat';
 import { MessageBubble } from './MessageBubble';
 import {ChatHeader} from "@/components/ChatHeader";
 import Image from 'next/image';
 import {InfoBubble} from "@/components/InfoBubble";
 
-export const ChatWindow = () => {
+type ChatWindowProps = {
+    tenantID: string;
+}
+
+export const ChatWindow : React.FC<ChatWindowProps> = ({ tenantID }) => {
     const [input, setInput] = useState('');
     const [messages, setMessages] = useState<{ role: string; text: string }[]>([]);
     const [mounted, setMounted] = useState(false);
@@ -22,7 +26,7 @@ export const ChatWindow = () => {
         setMessages((prev) => [...prev, { role: 'user', text: input }]);
 
         try {
-            const reply = await sendMessage(input);
+            const reply = await sendMessage(input, tenantID);
             setMessages((prev) => [...prev, { role: 'assistant', text: reply }]);
         } catch (err) {
             console.error(err);

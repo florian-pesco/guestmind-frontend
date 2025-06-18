@@ -2,10 +2,10 @@ import axios from 'axios';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
-export const sendMessage = async (message: string): Promise<string> => {
+export const sendMessage = async (message: string, tenantID: string): Promise<string> => {
     try {
         const response = await axios.post(`${BASE_URL}/api/chat`,
-            { message },
+            { message , tenantID},
             {
                 headers: {
                     'Content-Type': 'application/json',
