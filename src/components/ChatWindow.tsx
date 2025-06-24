@@ -38,7 +38,7 @@ export const ChatWindow : React.FC<ChatWindowProps> = ({ tenantID }) => {
     if (!mounted) return null; // ✅ Avoid hydration issues
 
     return (
-        <div className="flex flex-col h-screen">
+        <div className="flex flex-col [height:100dvh]">
             <ChatHeader name={"Alpenresidenz Bruneck"} />
 
             <div className="flex flex-col flex-1 overflow-y-auto px-4 py-2 bg-background">
@@ -51,7 +51,7 @@ export const ChatWindow : React.FC<ChatWindowProps> = ({ tenantID }) => {
                 }
             </div>
 
-            <div className="flex p-3 bg-chatGrayDark rounded-t-lg">
+            <div className="flex flex-col p-3 bg-chatGrayDark rounded-t-lg">
                 <div className="flex flex-1 px-3 py-2 rounded-xl text-sm bg-chatGrayLight">
                     <input
                         type="text"
@@ -73,6 +73,7 @@ export const ChatWindow : React.FC<ChatWindowProps> = ({ tenantID }) => {
                         />
                     </button>
                 </div>
+                <p className="text-center text-chatGrayLight opacity-40 text-xs m-1">Bitte geben Sie keine persönlichen Informationen preis.</p>
 
             </div>
         </div>
