@@ -1,7 +1,10 @@
 // app/nutzung/page.tsx
+import Link from "next/link";
+
 export default function NutzungsbedingungenPage() {
     return (
         <main className="max-w-3xl mx-auto px-4 py-8 prose prose-neutral">
+            <Link href="/" className="text-blue-600">Zurück</Link>
             <h1>Nutzungsbedingungen</h1>
 
             <h2>1. Geltungsbereich</h2>
@@ -61,6 +64,7 @@ export default function NutzungsbedingungenPage() {
                 Der Betreiber behält sich vor, diese Nutzungsbedingungen jederzeit zu ändern. Die aktuelle Version ist jederzeit
                 auf dieser Website einsehbar.
             </p>
+            <Link href="/" className="text-blue-600">Zurück</Link>
         </main>
     );
 }

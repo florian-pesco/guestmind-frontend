@@ -1,7 +1,10 @@
 // app/impressum/page.tsx
+import Link from "next/link";
+
 export default function ImpressumPage() {
     return (
         <main className="max-w-3xl mx-auto px-4 py-8 prose prose-neutral">
+            <Link href="/" className="text-blue-600">Zurück</Link>
             <h1>Impressum</h1>
 
             <h2>Angaben gemäß Art. 1, Abs. 125, Gesetz Nr. 124/2017 und Art. 49 Konsumentenschutzgesetz</h2>
@@ -27,6 +30,7 @@ export default function ImpressumPage() {
                 Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der
                 Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
             </p>
+            <Link href="/" className="text-blue-600">Zurück</Link>
         </main>
     );
 }

@@ -1,7 +1,10 @@
 // app/datenschutz/page.tsx
+import Link from "next/link";
+
 export default function DatenschutzPage() {
     return (
         <main className="max-w-3xl mx-auto px-4 py-8 prose prose-neutral">
+            <Link href="/" className="text-blue-600">Zurück</Link>
             <h1>Datenschutzerklärung</h1>
 
             <h2>1. Verantwortlicher</h2>
@@ -79,6 +82,7 @@ export default function DatenschutzPage() {
                 Wir behalten uns vor, diese Datenschutzerklärung anzupassen. Die jeweils aktuelle Version ist auf dieser Seite
                 einsehbar.
             </p>
+            <Link href="/" className="text-blue-600">Zurück</Link>
         </main>
     );
 }
