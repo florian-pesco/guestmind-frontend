@@ -33,7 +33,6 @@ export const ChatWindow : React.FC<ChatWindowProps> = ({ tenantID }) => {
                 // Set the container height to the visual viewport's height
                 // This makes it dynamically adjust to the keyboard
                 container.style.height = `${window.visualViewport.height}px`;
-                scrollToBottom(); // Scroll to bottom on resize to keep input in view
             }
         };
 
