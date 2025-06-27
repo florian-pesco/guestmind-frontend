@@ -57,7 +57,7 @@ export const ChatWindow : React.FC<ChatWindowProps> = ({ tenantID }) => {
     if (!mounted) return null;
 
     return (
-        <div className="flex flex-col h-screen bg-background overflow-hidden">
+        <div className="flex flex-col [height:100dvh] bg-background overflow-hidden">
             <ChatHeader name={"Alpenresidenz Bruneck"} />
 
             <div className="flex flex-col flex-1 overflow-y-auto px-4 py-2 bg-background space-y-4">
