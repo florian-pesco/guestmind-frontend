@@ -100,7 +100,7 @@ export const ChatWindow : React.FC<ChatWindowProps> = ({ tenantID }) => {
             <ChatHeader name={"Alpenresidenz Bruneck"} />
 
             {/* This container will correctly shrink and grow */}
-            <div className="flex flex-col flex-1 overflow-y-auto px-4 py-2 bg-background space-y-4">
+            <div className="flex flex-col flex-1 overflow-y-auto px-4 py-2 bg-background space-y-4 overscroll-behavior-contain">
                 {
                     messages.length === 0 ?
                         <InfoBubble name={"Alpenresidenz Bruneck"} /> :
@@ -113,7 +113,7 @@ export const ChatWindow : React.FC<ChatWindowProps> = ({ tenantID }) => {
             </div>
 
             <form onSubmit={handleSend} className="p-3 bg-chatGrayDark border-t border-gray-700">
-                <div className="flex items-start px-3 py-2 rounded-xl text-sm bg-chatGrayLight">
+                <div className="flex items-start px-3 py-2 rounded-xl text-base bg-chatGrayLight">
                     <textarea
                         ref={textareaRef} // Assign ref to the textarea
                         value={input}
