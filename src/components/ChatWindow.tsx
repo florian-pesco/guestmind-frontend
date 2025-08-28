@@ -7,47 +7,24 @@ import { ChatHeader } from "@/components/ChatHeader";
 import { InfoBubble } from "@/components/InfoBubble";
 import { TypingIndicator } from '@/components/TypingIndicator';
 
-type ChatWindowProps = {
-    tenantID: string;
-};
+type ChatWindowProps = { tenantID: string };
 
 export const ChatWindow: React.FC<ChatWindowProps> = ({ tenantID }) => {
     const [input, setInput] = useState('');
     const [messages, setMessages] = useState<{ role: string; text: string }[]>([]);
     const [isTyping, setIsTyping] = useState(false);
 
-    const containerRef = useRef<HTMLDivElement>(null);
-    const messagesEndRef = useRef<HTMLDivElement>(null);
+    const messagesRef = useRef<HTMLDivElement>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-    // Fix iOS keyboard jump
-    useEffect(() => {
-        const container = containerRef.current;
-        if (!container) return;
-
-        const adjustHeight = () => {
-            const vh = window.visualViewport?.height ?? window.innerHeight;
-            container.style.height = `${vh}px`;
-        };
-
-        adjustHeight();
-        window.visualViewport?.addEventListener('resize', adjustHeight);
-
-        return () => {
-            window.visualViewport?.removeEventListener('resize', adjustHeight);
-        };
-    }, []);
-
-    // Scroll to bottom on new messages or typing
     const scrollToBottom = () => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+        messagesRef.current?.scrollTo({ top: messagesRef.current.scrollHeight, behavior: 'smooth' });
     };
 
     useEffect(() => {
         scrollToBottom();
     }, [messages, isTyping]);
 
-    // Auto-grow textarea
     useEffect(() => {
         const textarea = textareaRef.current;
         if (textarea) {
@@ -62,37 +39,35 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ tenantID }) => {
 
         const userMessage = input.trim();
         setInput('');
-        setMessages((prev) => [...prev, { role: 'user', text: userMessage }]);
+        setMessages(prev => [...prev, { role: 'user', text: userMessage }]);
 
         setIsTyping(true);
         try {
             const reply = await sendMessage(userMessage, tenantID);
-            setMessages((prev) => [...prev, { role: 'assistant', text: reply }]);
+            setMessages(prev => [...prev, { role: 'assistant', text: reply }]);
         } catch (err) {
             console.error(err);
-            setMessages((prev) => [...prev, { role: 'assistant', text: "Sorry, something went wrong." }]);
+            setMessages(prev => [...prev, { role: 'assistant', text: "Sorry, something went wrong." }]);
         } finally {
             setIsTyping(false);
         }
     };
 
     return (
-        <div
-            ref={containerRef}
-            className="flex flex-col bg-background overflow-hidden min-h-[100dvh]"
-        >
+        <div className="flex flex-col min-h-[100dvh] overflow-hidden bg-background">
             <ChatHeader name="Alpenresidenz Bruneck" />
 
-            <div className="flex-1 flex flex-col overflow-y-auto px-4 py-2 bg-background space-y-4 overscroll-contain">
+            <div
+                ref={messagesRef}
+                className="flex-1 flex flex-col overflow-y-auto px-4 py-2 bg-background space-y-4"
+                style={{ scrollPaddingBottom: 80 }} // leave room for keyboard/input
+            >
                 {messages.length === 0 ? (
                     <InfoBubble name="Alpenresidenz Bruneck" />
                 ) : (
-                    messages.map((msg, idx) => (
-                        <MessageBubble key={idx} role={msg.role} text={msg.text} />
-                    ))
+                    messages.map((msg, idx) => <MessageBubble key={idx} role={msg.role} text={msg.text} />)
                 )}
                 {isTyping && <TypingIndicator />}
-                <div ref={messagesEndRef} />
             </div>
 
             <form onSubmit={handleSend} className="p-3 bg-chatGrayDark border-t border-gray-700 pb-[env(safe-area-inset-bottom)]">
@@ -100,8 +75,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({ tenantID }) => {
                     <textarea
                         ref={textareaRef}
                         value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        onKeyDown={(e) => {
+                        onChange={e => setInput(e.target.value)}
+                        onKeyDown={e => {
                             if (e.key === 'Enter' && !e.shiftKey) {
                                 e.preventDefault();
                                 handleSend(e);
