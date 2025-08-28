@@ -1,4 +1,4 @@
-import {ChatWindow} from "@/components/ChatWindow";
+import { ChatWindow } from "@/components/ChatWindow";
 import { createClient } from '@supabase/supabase-js';
 import { headers } from 'next/headers';
 
@@ -11,11 +11,8 @@ export default async function HomePage() {
     const host = (await headers()).get('host') ?? 'demo.guestmind.net';
     let tenantSlug = host.split('.')[0]
     //for dev purposes
-    if (host.includes("guestmind-frontend")){
-        tenantSlug = 'demo'
-    }
-    else if (!host.includes('.')) {
-        tenantSlug = 'demo'
+    if (host.includes("guestmind-frontend") || !host.includes(".")) {
+        tenantSlug = "demo";
     }
 
     const { data: config, error } = await supabase
@@ -25,11 +22,16 @@ export default async function HomePage() {
         .single();
 
     if (error || !config) {
-        return <div>Sorry! We could not find that hotel.</div>;
+        console.error(error);
+        return (
+            <div className="flex items-center justify-center h-full text-center">
+                <p className="text-lg">We couldn’t find that hotel. Please check the link.</p>
+            </div>
+        );
     }
 
+
     return (
-        <ChatWindow tenantID={config.id}/>
+        <ChatWindow tenantID={config.id} />
     );
 }
-
